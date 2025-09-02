@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NONSENSUS | Discord сервер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0a0e17;
+            --darker: #050810;
+            --accent: #7e6bc2;
+            --moon-glow: #a396d1;
+            --text: #e6e6ff;
+            --text-secondary: #b8b8e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, var(--darker), var(--dark-bg));
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        /* Лунный фон */
+        .moon-background {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--moon-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        header {
+            background-color: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(126, 107, 194, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--moon-glow), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--moon-glow), var(--accent));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, var(--moon-glow), var(--accent));
+            color: var(--dark-bg);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(126, 107, 194, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(126, 107, 194, 0.4);
+        }
+        
+        .hero {
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--text), var(--moon-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .discord-btn {
+            background: linear-gradient(to right, var(--moon-glow), var(--accent));
+            color: var(--dark-bg);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(126, 107, 194, 0.4);
+        }
+        
+        .discord-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(126, 107, 194, 0.5);
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--text), var(--moon-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--moon-glow), var(--accent));
+            border-radius: 3px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-card {
+            background: rgba(10, 14, 23, 0.6);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(126, 107, 194, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(126, 107, 194, 0.1);
+            border: 1px solid rgba(126, 107, 194, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--moon-glow);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+        
+        .rules {
+            background: rgba(10, 14, 23, 0.6);
+            border-radius: 15px;
+            padding: 3rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(126, 107, 194, 0.1);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rules-list {
+            list-style: none;
+        }
+        
+        .rules-list li {
+            margin-bottom: 1.2rem;
+            padding: 1.2rem;
+            background: rgba(5, 8, 16, 0.4);
+            border-radius: 10px;
+            border-left: 3px solid var(--moon-glow);
+            transition: all 0.3s;
+        }
+        
+        .rules-list li:hover {
+            background: rgba(5, 8, 16, 0.6);
+            transform: translateX(5px);
+        }
+        
+        .rules-list li:before {
+            content: "✦";
+            margin-right: 10px;
+            color: var(--moon-glow);
+        }
+        
+        .faq-item {
+            margin-bottom: 2rem;
+            background: rgba(10, 14, 23, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(126, 107, 194, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            border: 1px solid rgba(126, 107, 194, 0.3);
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--moon-glow);
+            display: flex;
+            align-items: center;
+        }
+        
+        .faq-question:before {
+            content: "☾";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .join-container {
+            text-align: center;
+            background: linear-gradient(to right, rgba(126, 107, 194, 0.1), rgba(163, 150, 209, 0.1));
+            padding: 5rem 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(126, 107, 194, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .join-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--text), var(--moon-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .join-container p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        footer {
+            background-color: var(--darker);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--moon-glow);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Анимация появления элементов при скролле */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="moon-background"></div>
+    <div class="stars" id="stars"></div>
+    
+    <header>
+        <nav>
+            <div class="logo"><i class="fas fa-moon"></i> NONSENSUS</div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#rules">Правила</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#join" class="btn">Присоединиться</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NONSENSUS</h1>
+            <p>Присоединяйтесь к нашему мистическому сообществу, где царит уютная атмосфера и интересные беседы под покровом лунного света</p>
+            <a href="https://discord.gg/byDyXm9tug" class="discord-btn"><i class="fab fa-discord"></i> Присоединиться к серверу</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">О нашем сообществе</h2>
+        <p class="fade-in">Наш Discord сервер - это место, где под покровом лунного света собираются люди, ценящие уютное общение, глубокие беседы и таинственную атмосферу. Мы создали пространство, где каждый может чувствовать себя комфортно, как под светом полной луны.</p>
+        <p class="fade-in">У нас активное сообщество, регулярные тематические события, обсуждения мистических тем и множество каналов для различных интересов.</p>
+    </section>
+
+    <section id="features">
+        <h2 class="section-title">Что мы предлагаем</h2>
+        <div class="features">
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                <h3>Тематические каналы</h3>
+                <p>Каналы для различных интересов: мистика, искусство, музыка, игры, литература и многое другое.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-moon"></i></div>
+                <h3>Лунные события</h3>
+                <p>Регулярные события, приуроченные к лунным фазам, тематические вечера и викторины.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Активное сообщество</h3>
+                <p>Более 1000 участников, которые всегда рады новым людям и интересным беседам.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Безопасная среда</h3>
+                <p>Строгие правила и активная модерация для комфортного и уважительного общения.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="rules">
+        <h2 class="section-title">Правила сервера</h2>
+        <div class="rules">
+            <ol class="rules-list">
+                <li class="fade-in">Уважайте всех участников сервера. Не допускаются оскорбления, дискриминация и харассмент.</li>
+                <li class="fade-in">Запрещен спам, реклама и NSFW контент без соответствующего разрешения.</li>
+                <li class="fade-in">Сохраняйте контент в соответствующих каналах.</li>
+                <li class="fade-in">Не распространяйте личную информацию других людей без их согласия.</li>
+                <li class="fade-in">Слушайтесь модераторов и администраторов.</li>
+                <li class="fade-in">Наслаждайтесь общением и будьте хорошим собеседником!</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <div class="faq-list">
+            <div class="faq-item fade-in">
+                <div class="faq-question">Как присоединиться к серверу?</div>
+                <p>Просто нажмите на кнопку "Присоединиться" выше и следуйте инструкциям. Вам понадобится аккаунт в Discord.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <div class="faq-question">Нужно ли платить за участие?</div>
+                <p>Нет, наш сервер полностью бесплатный для всех участников.</p>
+            </div>
+            <div class="faq-item fade-in">
+                <div class="faq-question">Что если у меня нет опыта использования Discord?</div>
+                <p>Не беспокойтесь! Это очень просто!</p>
+            </div>
+            <div class="faq-item fade-in">
+                <div class="faq-question">Можно ли пригласить друзей?</div>
+                <p>Конечно! Мы только приветствуем приглашение друзей, которые разделяют наши ценности и правила.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="join">
+        <div class="join-container fade-in">
+            <h2>Готовы присоединиться?</h2>
+            <p>Нажмите на кнопку ниже, чтобы стать частью нашего лунного сообщества и окунуться в атмосферу таинственных бесед</p>
+            <a href="https://discord.gg/byDyXm9tug" class="discord-btn"><i class="fab fa-discord"></i> Присоединиться к серверу</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo"><i class="fas fa-moon"></i> NONSENSUS</div>
+            <p>Присоединяйтесь к нашему Discord серверу для общения под покровом лунного света</p>
+            <div class="social-links">
+                <a href="https://discord.gg/byDyXm9tug"><i class="fab fa-discord"></i></a>
+                <a href="https://discord.gg/byDyXm9tug"><i class="fab fa-twitter"></i></a>
+                <a href="https://discord.gg/byDyXm9tug"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>© 2023 NONSENSUS. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Создание звездного фона
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Анимация появления элементов при скролле
+        function checkFade() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            createStars();
+            checkFade();
+        };
+        
+        window.addEventListener('scroll', checkFade);
+    </script>
+</body>
+</html>
